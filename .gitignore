@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Data & Databases
+data/
+*.db
+*.sqlite3
+
+# Node & React
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache
+
+# Mac OS
+.DS_Store
+
+# Environment Variables
+.env

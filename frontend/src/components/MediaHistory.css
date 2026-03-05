@@ -1,0 +1,150 @@
+.history-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-container h2 {
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  flex-grow: 1;
+  align-content: start;
+}
+
+.media-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.25rem;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: fit-content;
+  max-height: 18rem;
+  box-shadow: 0 10px 20px rgba(102, 166, 255, 0.25);
+  transition: transform 0.2s;
+}
+
+.media-card:hover {
+  transform: translateY(-4px);
+}
+
+.preview-container {
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.label-box {
+  background: #eff6ff;
+  padding: 0.75rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: black;
+  font-weight: 500;
+  border: none;
+  margin: 0;
+}
+
+.audio-player {
+  width: 100%;
+  height: 40px;
+  outline: none;
+}
+
+/* Pagination */
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.page-btn {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #3b82f6;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.page-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.page-btn:disabled {
+  background-color: rgba(255, 255, 255, 0.4);
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.processing-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  text-align: center;
+}
+
+.processing-state h4 {
+  color: #3b82f6;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.error-state h4 {
+  color: #ef4444;
+  margin: 0 0 0.5rem 0;
+}

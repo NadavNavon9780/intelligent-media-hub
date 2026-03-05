@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. The new Database Service
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=nadav
+      - POSTGRES_PASSWORD=password123
+      - POSTGRES_DB=media_hub
+    ports:
+      - "5432:5432"
+    volumes:
+      # This ensures your data survives if you delete the container
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      # We tell Python where to find the 'db' service (Docker handles the DNS)
+      - DATABASE_URL=postgresql://nadav:password123@db:5432/media_hub
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+# We define a 'Named Volume' for Postgres so it's managed by Docker
+volumes:
+  postgres_data:
